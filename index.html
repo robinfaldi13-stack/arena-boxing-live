@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Arena Boxing LIVE — Penonton Hadir Langsung Masuk Ring</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#05070d;color:#101828}
+.wrap{container-type:size;position:relative;width:min(100vw,calc(100dvh*9/16));aspect-ratio:9/16;max-height:100dvh;margin:0 auto;overflow:hidden;background:#111827;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+/* Stadion full layar */
+.stadium{position:absolute;inset:0;background:linear-gradient(#0b1026 0 18%,#1d2a52 18% 38%,#27356b 38% 52%,#111827 52% 100%)}
+.crowd{position:absolute;left:-5%;right:-5%;top:15%;height:34%;opacity:.95;background:
+ radial-gradient(circle,#ffd6a5 0 1.1cqw,transparent 1.25cqw) 0 0/7cqw 4.2cqh,
+ radial-gradient(circle,#a5d8ff 0 1.1cqw,transparent 1.25cqw) 3.5cqw 2.1cqh/7cqw 4.2cqh,
+ radial-gradient(circle,#ffc9c9 0 1.1cqw,transparent 1.25cqw) 1.8cqw 1cqh/8cqw 4.8cqh,
+ linear-gradient(#26356e,#17224a)}
+.crowd:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5.5cqh,rgba(0,0,0,.28) 5.5cqh 6.2cqh)}
+.spot{position:absolute;top:8%;width:34cqw;height:52cqh;background:linear-gradient(rgba(255,255,190,.34),rgba(255,255,190,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(2px);z-index:1}
+.spot.left{left:2%;transform:rotate(13deg);transform-origin:top center}
+.spot.right{right:2%;transform:rotate(-13deg);transform-origin:top center}
+.lightBar{position:absolute;left:12%;right:12%;top:7.5%;height:2.2cqh;border-radius:99px;background:#0f172a;border:.45cqw solid #475569;z-index:2;display:flex;justify-content:space-around;align-items:center}
+.lightBar i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:#fff7ae;box-shadow:0 0 3cqw #fff7ae}
+/* Ring */
+.ring{position:absolute;left:2%;right:2%;top:42%;height:39%;z-index:3}
+.ringFloor{position:absolute;left:3%;right:3%;top:18%;bottom:7%;background:linear-gradient(#dbeafe,#93c5fd 55%,#60a5fa);clip-path:polygon(7% 0,93% 0,100% 88%,0 88%);box-shadow:inset 0 0 0 .7cqw rgba(255,255,255,.65)}
+.ringFloor:before{content:"ARENA BOXING";position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-2deg);font-size:6.2cqw;font-weight:1000;letter-spacing:.5cqw;color:rgba(30,64,175,.28);white-space:nowrap}
+.ringApron{position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(#1d4ed8,#172554);clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);display:grid;place-items:center;color:white;font-weight:1000;font-size:3.6cqw;letter-spacing:.35cqw;text-shadow:0 .4cqh .6cqh #000}
+.post{position:absolute;top:2%;width:4.2cqw;height:72%;border-radius:99px;z-index:8;box-shadow:0 .7cqh 1cqh rgba(0,0,0,.4)}
+.post:before{content:"";position:absolute;left:50%;top:-2.2cqh;transform:translateX(-50%);width:6.5cqw;height:6.5cqw;border-radius:50%;background:inherit;border:.55cqw solid white}
+.post.blue{left:2%;background:linear-gradient(#38bdf8,#0369a1)}
+.post.red{right:2%;background:linear-gradient(#fb7185,#be123c)}
+.ropeLine{position:absolute;left:4%;right:4%;height:1.15cqw;min-height:5px;border-radius:99px;z-index:7;box-shadow:0 .45cqh .6cqh rgba(0,0,0,.35)}
+.ropeLine.r1{top:10%;background:#ef4444}.ropeLine.r2{top:22%;background:#f8fafc}.ropeLine.r3{top:34%;background:#2563eb}
+.ropeLine.back{opacity:.72;z-index:2}
+/* UI atas tanpa border/kartu */
+.uiTop{position:absolute;left:3%;right:11%;top:1.2%;z-index:20;text-align:center;color:white}
+.uiTop h1{margin:0;font-size:8cqw;line-height:.95;letter-spacing:.2cqw;text-shadow:.45cqw .45cqw 0 #dc2626,-.3cqw -.3cqw 0 rgba(255,255,255,.85),0 1cqh 1.4cqh rgba(0,0,0,.65)}
+.uiTop p{margin:.6cqh 0 0;font-size:3.55cqw;font-weight:900;text-shadow:0 .35cqh .6cqh #000,.25cqw 0 0 rgba(0,0,0,.65),-.25cqw 0 0 rgba(0,0,0,.65)}
+.stats{display:flex;justify-content:center;gap:5cqw;margin-top:1cqh;font-weight:1000;font-size:3.4cqw;text-shadow:.3cqw .3cqw 0 #000,-.25cqw -.25cqw 0 rgba(0,0,0,.7)}
+.stats b{display:block;font-size:6cqw;line-height:1;color:#ffd60a}
+.timerWrap{position:absolute;left:50%;top:25.5%;transform:translateX(-50%);z-index:15;text-align:center}
+.timerLabel{font-size:3.8cqw;font-weight:1000;letter-spacing:1.1cqw;color:#67e8f9;text-shadow:.35cqw .35cqw 0 #155e75,-.2cqw -.2cqw 0 #fff}
+.timerCircle{width:15.5cqw;height:15.5cqw;margin:-.3cqh auto 0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#e0f2fe 68%,#bae6fd);border:.8cqw solid white;box-shadow:0 1cqh 1.8cqh rgba(0,0,0,.45);font-size:4.8cqw;font-weight:1000;color:#0f766e}
+.timerCircle.urgent{color:#dc2626;animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+.tools{position:absolute;left:2.5%;top:25.5%;z-index:16;display:flex;gap:1.6cqw}
+.tools button{width:9cqw;height:9cqw;padding:0;border-radius:2.4cqw;border:.55cqw solid rgba(255,255,255,.92);background:linear-gradient(#69d84f,#2e9e3f);color:white;font-size:4.6cqw;font-weight:1000;box-shadow:0 .7cqh 1.2cqh rgba(0,0,0,.4);cursor:pointer}
+.emptyHint{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);z-index:12;width:78%;text-align:center;color:#17324f;font-size:6cqw;font-weight:1000;line-height:1.15;text-shadow:.35cqw .35cqw 0 #fff,-.25cqw -.25cqw 0 #fff,0 .8cqh 1.2cqh rgba(0,0,0,.3)}
+.emptyHint span{display:block;margin-top:1cqh;font-size:3.7cqw;color:#334155}
+/* Petinju */
+.fighters{position:absolute;inset:0;z-index:10;pointer-events:none}
+.fighter{position:absolute;width:19cqw;height:25cqw;margin-left:-9.5cqw;margin-top:-21cqw;transition:left .18s linear,top .18s linear;filter:drop-shadow(0 1.1cqh .7cqh rgba(0,0,0,.35))}
+.fighter .nameTag{position:absolute;left:50%;top:-4.6cqh;transform:translateX(-50%);z-index:5;max-width:24cqw;padding:.4cqh 1.6cqw;border-radius:999px;background:rgba(255,255,255,.96);color:#101828;border:.5cqw solid var(--team);font-size:2.8cqw;font-weight:1000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;box-shadow:0 .6cqh 1.1cqh rgba(0,0,0,.35)}
+.fighter .hpWrap{position:absolute;left:8%;right:8%;top:-1.5cqh;height:1.5cqh;min-height:7px;background:rgba(15,23,42,.78);border:.35cqw solid white;border-radius:99px;overflow:hidden;z-index:5}
+.fighter .hp{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .25s}
+.fighter.low .hp{background:linear-gradient(90deg,#ef4444,#f97316)}
+.fighter svg{width:100%;height:100%;overflow:visible;display:block;animation:bounce .42s ease-in-out infinite alternate;transform-origin:50% 92%}
+.fighter.flip svg{transform:scaleX(-1)}
+@keyframes bounce{from{margin-top:0}to{margin-top:-1.1cqh}}
+.fighter.punching svg{animation:punch .22s ease-out}
+@keyframes punch{0%{transform:translateX(0) rotate(0)}45%{transform:translateX(2.2cqw) rotate(4deg)}100%{transform:translateX(0) rotate(0)}}
+.fighter.flip.punching svg{animation:punchFlip .22s ease-out}
+@keyframes punchFlip{0%{transform:scaleX(-1) translateX(0) rotate(0)}45%{transform:scaleX(-1) translateX(2.2cqw) rotate(4deg)}100%{transform:scaleX(-1) translateX(0) rotate(0)}}
+.fighter.hit svg{animation:hitShake .28s linear}
+@keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.4cqw) rotate(-4deg)}55%{transform:translateX(1.2cqw) rotate(3deg)}80%{transform:translateX(-.7cqw)}}
+.fighter.flip.hit svg{animation:hitShakeFlip .28s linear}
+@keyframes hitShakeFlip{0%,100%{transform:scaleX(-1) translateX(0)}25%{transform:scaleX(-1) translateX(-1.4cqw) rotate(-4deg)}55%{transform:scaleX(-1) translateX(1.2cqw) rotate(3deg)}80%{transform:scaleX(-1) translateX(-.7cqw)}}
+.fighter.ko{opacity:.82;filter:grayscale(.25) drop-shadow(0 1cqh .6cqh rgba(0,0,0,.4))}
+.fighter.ko svg{animation:none;transform:rotate(-76deg) translateY(4.5cqh);transform-origin:50% 88%}
+.fighter.flip.ko svg{transform:scaleX(-1) rotate(-76deg) translateY(4.5cqh)}
+.hitFx{position:absolute;z-index:14;transform:translate(-50%,-50%);font-size:7cqw;font-weight:1000;color:#ffd60a;text-shadow:.4cqw .4cqw 0 #b45309,-.25cqw -.25cqw 0 #fff;animation:hitPop .65s ease-out forwards;pointer-events:none}
+@keyframes hitPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.55) rotate(-8deg)}35%{opacity:1;transform:translate(-50%,-65%) scale(1.18) rotate(4deg)}100%{opacity:0;transform:translate(-50%,-125%) scale(.95) rotate(0)}}
+.energyFx{position:absolute;z-index:15;transform:translate(-50%,-50%);font-size:4.6cqw;font-weight:1000;color:#ffd60a;white-space:nowrap;text-shadow:.35cqw .35cqw 0 rgba(90,55,0,.95),-.25cqw -.25cqw 0 rgba(0,0,0,.65);animation:hitPop 1.15s ease-out forwards;pointer-events:none}
+/* Bawah ring */
+.status{position:absolute;left:4%;right:15%;top:82.2%;z-index:20;text-align:center;color:white;font-size:4.6cqw;font-weight:1000;line-height:1.15;text-shadow:.35cqw .35cqw 0 rgba(0,0,0,.85),-.25cqw -.25cqw 0 rgba(0,0,0,.65)}
+.energyGuide{position:absolute;left:4%;right:15%;top:86.2%;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw}
+.energyGuide div{text-align:center;color:white;font-size:2.45cqw;font-weight:900;line-height:1.2;text-shadow:.3cqw .3cqw 0 rgba(0,0,0,.9),-.25cqw -.25cqw 0 rgba(0,0,0,.7)}
+.energyGuide b{display:block;color:#ffd60a;font-size:3.6cqw}
+.log{position:absolute;left:4%;right:15%;top:91.2%;height:5.4cqh;overflow:hidden;z-index:20;color:white;font-size:3cqw;font-weight:800;line-height:1.3;text-shadow:.3cqw .3cqw 0 rgba(0,0,0,.9),-.25cqw -.25cqw 0 rgba(0,0,0,.7)}
+.leader{position:absolute;left:4%;right:15%;bottom:.4%;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:3cqw;color:white;font-size:2.9cqw;font-weight:850;line-height:1.25;text-shadow:.3cqw .3cqw 0 rgba(0,0,0,.9),-.25cqw -.25cqw 0 rgba(0,0,0,.7)}
+.leader h3{margin:0 0 .3cqh;font-size:3.2cqw;color:#ffd60a}
+.leader ol{margin:0;padding-left:4.5cqw}.leader li span{float:right}
+.champion{position:absolute;inset:0;z-index:30;display:none;place-items:center;background:rgba(5,7,13,.38);text-align:center;color:white;padding:8%}
+.champion.show{display:grid}
+.champion .box{font-size:7cqw;font-weight:1000;line-height:1.12;text-shadow:.45cqw .45cqw 0 #b45309,-.3cqw -.3cqw 0 rgba(0,0,0,.8),0 1cqh 1.5cqh #000}
+.champion .sub{margin-top:1.5cqh;font-size:4cqw;color:#ffd60a}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:29}
+.confetti i{position:absolute;top:-12px;width:9px;height:15px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(105cqh) rotate(720deg);opacity:.15}}
+/* Panel host di bawah stage */
+.hostWrap{width:min(100vw,calc(100dvh*9/16));margin:0 auto;padding:10px;background:#05070d}
+.host{background:rgba(255,255,255,.97);border-radius:20px;padding:12px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.host h2{margin:0 0 4px;font-size:20px}.host p{margin:0 0 10px;color:#475467;font-weight:700}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1}
+input,select{width:100%;padding:12px;border:2px solid #d0d5dd;border-radius:12px;font-size:16px;font-weight:750;background:white}
+button{border:0;border-radius:13px;padding:12px 10px;font-size:16px;font-weight:1000;cursor:pointer;color:white;background:#344054;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.btnRed{background:#dc2626}.btnGold{background:#f59e0b;color:#221a00}.btnGreen{background:#12b76a}.btnBlue{background:#1687ff}.btnDark{background:#101828}
+.small{font-size:13px!important}.hideHost .host{display:none}
+.floating{position:fixed;left:8px;bottom:8px;z-index:50;background:rgba(16,24,40,.88);padding:8px 11px;border-radius:999px;font-size:13px;opacity:.78}
+.safeGuide{display:none;position:absolute;inset:0;z-index:40;pointer-events:none}
+.showSafe .safeGuide{display:block}
+.safeGuide div{position:absolute;border:2px dashed rgba(255,45,85,.95);background:rgba(255,45,85,.13);color:#fff;font-weight:1000;font-size:2.8cqw;text-shadow:0 2px 3px #000;padding:1cqh 2cqw}
+.safeGuide .safeTop{left:0;right:0;top:0;height:7cqh}
+.safeGuide .safeRight{right:0;top:7cqh;width:13cqw;height:69cqh}
+.safeGuide .safeBottom{left:0;right:0;bottom:0;height:24cqh}
+
+/* ===== Ring isometrik seperti referensi wrestling, aset orisinal ===== */
+.stadium{background:linear-gradient(#070b18 0 24%,#17213f 24% 36%,#3b2f2a 36% 42%,#1f2937 42% 100%)}
+.crowd{top:13%;height:24%;border-bottom:1.2cqh solid #64748b;box-shadow:0 1.2cqh 0 rgba(15,23,42,.9)}
+.spot{top:6%;height:42cqh;opacity:.75}
+.lightBar{top:5.8%}
+.uiTop{top:.8%}
+.timerWrap{top:23.2%}
+.tools{top:23.8%}
+.ring{left:0;right:0;top:34%;height:48%;z-index:3}
+.ringFloor{left:0;right:0;top:4%;bottom:12%;background:
+ repeating-linear-gradient(0deg,rgba(100,116,139,.10) 0 1px,transparent 1px 7cqh),
+ repeating-linear-gradient(90deg,rgba(100,116,139,.08) 0 1px,transparent 1px 9cqw),
+ linear-gradient(#f1f5f9,#cbd5e1 58%,#94a3b8);
+ clip-path:polygon(18% 0,82% 0,100% 86%,0 86%);
+ box-shadow:inset 0 0 8cqw rgba(71,85,105,.35)}
+.ringFloor:before{display:none}
+.centerLogo{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%) rotate(-2deg) scaleY(.72);z-index:4;text-align:center;color:rgba(51,65,85,.72);font-size:7.2cqw;font-weight:1000;line-height:.92;letter-spacing:.25cqw;text-shadow:.35cqw .35cqw 0 rgba(255,255,255,.65)}
+.centerLogo:before{content:"";position:absolute;left:50%;top:50%;width:48cqw;height:48cqw;transform:translate(-50%,-50%);border:1.4cqw solid rgba(51,65,85,.42);border-radius:50%}
+.centerLogo .gloveMark{font-size:8cqw;line-height:1;filter:grayscale(.25);opacity:.78}
+.ringApron{left:0;right:0;bottom:1%;height:12%;background:linear-gradient(#475569,#1e293b);clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);font-size:3.8cqw;z-index:6}
+.apronSide{position:absolute;bottom:7%;width:34%;height:11%;z-index:5;display:grid;place-items:center;background:linear-gradient(#64748b,#334155);color:rgba(255,255,255,.88);font-size:3.4cqw;font-weight:1000;letter-spacing:.25cqw;text-shadow:0 .4cqh .6cqh #000}
+.apronLeft{left:0;transform:skewY(7deg);transform-origin:bottom left;clip-path:polygon(0 18%,100% 0,96% 100%,0 100%)}
+.apronRight{right:0;transform:skewY(-7deg);transform-origin:bottom right;clip-path:polygon(0 0,100% 18%,100% 100%,4% 100%)}
+.ringRopes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.backRopes{z-index:5}
+.frontRopes{z-index:12}
+.post{display:none}
+.ropeLine{display:none}
+.emptyHint{top:58%;color:#334155}
+.fighter{width:15.5cqw;height:20.5cqw;margin-left:-7.75cqw;margin-top:-17.5cqw}
+.fighter .nameTag{font-size:2.45cqw;max-width:20cqw;top:-4cqh}
+.fighter .hpWrap{top:-1.25cqh}
+.status{top:83.4%}
+.energyGuide{top:87.2%}
+.log{top:91.8%}
+
+
+/* Energy besar = karakter makin besar + aura */
+.fighter{transition:left .18s linear,top .18s linear,transform .45s ease;transform-origin:50% 92%}
+.fighter.energyAura{filter:drop-shadow(0 0 2.2cqw rgba(255,214,10,.95)) drop-shadow(0 1.1cqh .7cqh rgba(0,0,0,.35))}
+.fighter.energyAura .nameTag{background:#fff7cc;border-color:#f59e0b}
+.fighter .tierMark{position:absolute;right:-1cqw;top:-5.2cqh;z-index:6;font-size:4.2cqw;filter:drop-shadow(0 .4cqh .4cqh rgba(0,0,0,.45))}
+
+
+/* Daftar juara di bagian kosong kanan atas ring */
+.winnersPanel{position:absolute;right:1.6%;top:17.4%;z-index:18;width:25cqw;padding:1cqh 1.8cqw;border-radius:3.2cqw;background:rgba(15,23,42,.78);border:.45cqw solid rgba(255,214,10,.9);color:white;box-shadow:0 .8cqh 1.4cqh rgba(0,0,0,.4);backdrop-filter:blur(3px)}
+.winnersPanel h3{margin:0 0 .55cqh;font-size:3.15cqw;line-height:1.1;color:#ffd60a;text-align:center;text-shadow:0 .35cqh .5cqh #000}
+.winnersPanel ol{margin:0;padding-left:4.2cqw;font-size:2.85cqw;font-weight:900;line-height:1.38;text-shadow:0 .3cqh .45cqh #000}
+.winnersPanel li span{float:right;color:#ffd60a}
+.winnersPanel li.none{list-style:none;margin-left:-4.2cqw;text-align:center;color:#e2e8f0;font-size:2.65cqw}
+.fighter.ko{display:none!important}
+
+
+/* Efek pukulan: ledakan komik, partikel, gelombang, getar layar */
+.impactFx{position:absolute;z-index:34;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--rot,-8deg));font-weight:1000;color:#fff;text-shadow:.45cqw .45cqw 0 #dc2626,-.3cqw -.3cqw 0 #111827,.3cqw -.3cqw 0 #111827,-.3cqw .3cqw 0 #111827;animation:impactPop .55s ease-out forwards;white-space:nowrap}
+.impactFx:before{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.6em;color:rgba(255,214,10,.92);text-shadow:0 0 2.4cqw rgba(255,140,0,.95);z-index:-1}
+.impactFx.crit{color:#ffd60a;text-shadow:.55cqw .55cqw 0 #dc2626,-.35cqw -.35cqw 0 #111827,.35cqw -.35cqw 0 #111827,-.35cqw .35cqw 0 #111827}
+@keyframes impactPop{0%{opacity:0;scale:.35}18%{opacity:1;scale:1.28}42%{scale:1}100%{opacity:0;scale:1.45;translate:0 -3.2cqh}}
+.particleFx{position:absolute;z-index:33;width:1.7cqw;height:1.7cqw;border-radius:50%;pointer-events:none;background:#ffd60a;box-shadow:0 0 1.6cqw rgba(255,180,0,.95);animation:particleFly .55s ease-out forwards}
+.particleFx.star{background:transparent;box-shadow:none;color:#fff;font-size:3.4cqw;line-height:1;text-shadow:0 0 1.4cqw #ffd60a}
+@keyframes particleFly{0%{opacity:1;translate:0 0;scale:1}100%{opacity:0;translate:var(--dx) var(--dy);scale:.35}}
+.shockFx{position:absolute;z-index:32;width:9cqw;height:9cqw;border:.9cqw solid rgba(255,214,10,.9);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:shockExpand .5s ease-out forwards}
+@keyframes shockExpand{0%{opacity:.95;scale:.35}100%{opacity:0;scale:2.5}}
+.fighter.hitFlash svg{filter:brightness(2.1) saturate(.35)}
+.stage.shake{animation:stageShake .28s linear}
+@keyframes stageShake{0%,100%{translate:0 0}20%{translate:-.8cqw .35cqh}40%{translate:.8cqw -.3cqh}60%{translate:-.55cqw -.25cqh}80%{translate:.55cqw .25cqh}}
+
+
+/* Sarung tinju membesar saat memukul + dash mendekati lawan jauh + slow-mo KO */
+.fighter{transition:left .12s linear,top .12s linear,transform .45s ease}
+.punchArm{transform-box:view-box;transform-origin:76px 56px}
+.fighter.punching .punchArm{animation:gloveGrow .26s ease-out}
+@keyframes gloveGrow{0%{transform:translate(0,0) scale(1)}42%{transform:translate(13px,-3px) scale(1.72)}100%{transform:translate(0,0) scale(1)}}
+.fighter.dashing svg{transform:rotate(7deg)}
+.fighter.flip.dashing svg{transform:scaleX(-1) rotate(7deg)}
+.fighter.dashing:after{content:"💨";position:absolute;left:-2.5cqw;bottom:1cqh;font-size:4.6cqw;opacity:.9;animation:dashDust .35s ease-out infinite alternate}
+.fighter.flip.dashing:after{left:auto;right:-2.5cqw;transform:scaleX(-1)}
+@keyframes dashDust{from{translate:0 0;opacity:.45}to{translate:-1.6cqw .5cqh;opacity:.95}}
+.stage.slowmo{filter:saturate(1.45) contrast(1.1) brightness(1.04)}
+.slowmoFx{position:absolute;left:50%;top:47%;z-index:40;transform:translate(-50%,-50%) rotate(-4deg);font-size:11cqw;font-weight:1000;color:#ffd60a;text-shadow:.7cqw .7cqw 0 #dc2626,-.4cqw -.4cqw 0 #111827,.4cqw -.4cqw 0 #111827,-.4cqw .4cqw 0 #111827;pointer-events:none;animation:slowmoPop .85s ease-out forwards;white-space:nowrap}
+@keyframes slowmoPop{0%{opacity:0;scale:.45}22%{opacity:1;scale:1.18}45%{scale:1}100%{opacity:0;scale:1.32;translate:0 -4cqh}}
+
+
+/* Stickman hitam kekar: sendi bergerak sungguhan saat memukul, dash, dan kena pukul */
+.fighter svg .torsoGroup{transform-box:view-box;transform-origin:60px 92px;animation:footwork .42s ease-in-out infinite alternate}
+.fighter svg .headGroup{transform-box:view-box;transform-origin:60px 46px}
+.fighter svg .backArm{transform-box:view-box;transform-origin:46px 56px;animation:guardBob .42s ease-in-out infinite alternate}
+.fighter svg .punchArm{transform-box:view-box;transform-origin:74px 56px}
+.fighter svg .frontLeg{transform-box:view-box;transform-origin:67px 104px}
+.fighter svg .backLeg{transform-box:view-box;transform-origin:54px 104px}
+@keyframes footwork{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-2.4px) rotate(1.2deg)}}
+@keyframes guardBob{from{transform:rotate(4deg)}to{transform:rotate(-5deg) translateY(-2px)}}
+.fighter.punching svg .torsoGroup{animation:torsoPunch .36s ease-out}
+@keyframes torsoPunch{0%{transform:rotate(0) translateX(0)}28%{transform:rotate(-7deg) translateX(-4px)}52%{transform:rotate(10deg) translateX(7px)}100%{transform:rotate(0) translateX(0)}}
+.fighter.punching svg .punchArm{animation:realPunch .36s ease-out}
+@keyframes realPunch{0%{transform:rotate(0) translate(0,0) scale(1)}28%{transform:rotate(-24deg) translate(-7px,4px) scale(.94)}52%{transform:rotate(9deg) translate(17px,-4px) scale(1.38)}72%{transform:rotate(4deg) translate(9px,-2px) scale(1.18)}100%{transform:rotate(0) translate(0,0) scale(1)}}
+.fighter.punching svg .backArm{animation:guardPull .36s ease-out}
+@keyframes guardPull{0%,100%{transform:rotate(0)}52%{transform:rotate(16deg) translate(-4px,2px)}}
+.fighter.punching svg .headGroup{animation:headDuck .36s ease-out}
+@keyframes headDuck{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(-3px,3px) rotate(-5deg)}55%{transform:translate(5px,1px) rotate(4deg)}}
+.fighter.punching svg .frontLeg{animation:stepPunch .36s ease-out}
+@keyframes stepPunch{0%,100%{transform:rotate(0)}52%{transform:rotate(-13deg) translateX(4px)}}
+.fighter.dashing svg .frontLeg{animation:runFront .2s ease-in-out infinite alternate}
+.fighter.dashing svg .backLeg{animation:runBack .2s ease-in-out infinite alternate}
+.fighter.dashing svg .backArm{animation:runArm .2s ease-in-out infinite alternate}
+@keyframes runFront{from{transform:rotate(17deg)}to{transform:rotate(-19deg)}}
+@keyframes runBack{from{transform:rotate(-19deg)}to{transform:rotate(17deg)}}
+@keyframes runArm{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.fighter.hit svg .headGroup{animation:headSnap .3s ease-out}
+@keyframes headSnap{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-7px,-3px) rotate(-11deg)}100%{transform:translate(0,0) rotate(0)}}
+
+
+/* ===== Ring realistis: kanvas bertekstur, apron berjahit, rig lampu, tribun hidup ===== */
+.stadium{background:linear-gradient(#050914 0 22%,#131c33 22% 34%,#2a211c 34% 40%,#171310 40% 84%,#0b0f1a 84%)}
+.crowd{background:
+ radial-gradient(circle at 8% 30%,#fbbf24 0 1.1cqw,transparent 1.3cqw),
+ radial-gradient(circle at 22% 62%,#f8fafc 0 1cqw,transparent 1.2cqw),
+ radial-gradient(circle at 37% 26%,#60a5fa 0 1.1cqw,transparent 1.3cqw),
+ radial-gradient(circle at 53% 58%,#f87171 0 1cqw,transparent 1.2cqw),
+ radial-gradient(circle at 68% 30%,#fde68a 0 1.1cqw,transparent 1.3cqw),
+ radial-gradient(circle at 83% 60%,#e2e8f0 0 1cqw,transparent 1.2cqw),
+ radial-gradient(circle at 94% 28%,#93c5fd 0 1.1cqw,transparent 1.3cqw),
+ repeating-radial-gradient(circle at 50% 120%,rgba(255,255,255,.16) 0 1.6cqw,transparent 1.7cqw 4.2cqw),
+ linear-gradient(#26324f,#10182c);
+ border-bottom:1cqh solid #475569;
+ box-shadow:inset 0 -3.2cqh 3cqh rgba(0,0,0,.55),0 1.1cqh 0 rgba(100,116,139,.9)}
+.lightRig{position:absolute;left:14%;right:14%;top:4.6%;height:2.6cqh;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:0 3cqw;background:repeating-linear-gradient(90deg,#1f2937 0 2.2cqw,#4b5563 2.2cqw 2.7cqw);border:.45cqw solid #111827;border-radius:1.4cqw;box-shadow:0 .7cqh 1.2cqh rgba(0,0,0,.65)}
+.lightRig i{width:4.6cqw;height:4.6cqw;border-radius:50%;background:radial-gradient(circle,#fff 0 34%,#fde68a 48%,#92400e 78%);box-shadow:0 0 3.4cqw 1.2cqw rgba(253,224,71,.75)}
+.spot{filter:blur(.7cqw);opacity:.62}
+.ringShadow{position:absolute;left:2%;right:2%;top:76.5%;height:7cqh;z-index:2;background:radial-gradient(ellipse at center,rgba(0,0,0,.72),transparent 68%);filter:blur(1cqw)}
+.ringFloor{background:
+ radial-gradient(ellipse at 30% 38%,rgba(100,116,139,.20),transparent 34%),
+ radial-gradient(ellipse at 72% 62%,rgba(71,85,105,.22),transparent 38%),
+ radial-gradient(ellipse at 52% 82%,rgba(100,116,139,.16),transparent 30%),
+ repeating-linear-gradient(0deg,rgba(71,85,105,.16) 0 1px,transparent 1px 5.4cqh),
+ repeating-linear-gradient(90deg,rgba(71,85,105,.12) 0 1px,transparent 1px 7.5cqw),
+ linear-gradient(105deg,rgba(255,255,255,.55),transparent 34%,rgba(71,85,105,.20) 72%,transparent),
+ linear-gradient(#f8fafc,#dbe3ec 42%,#b6c2d1 74%,#8fa1b5);
+ box-shadow:inset 0 2.2cqh 3cqh rgba(255,255,255,.65),inset 0 -3.4cqh 3.4cqh rgba(51,65,85,.42),inset 4cqw 0 4cqw rgba(51,65,85,.22),inset -4cqw 0 4cqw rgba(51,65,85,.22)}
+.centerLogo{opacity:.62;mix-blend-mode:multiply}
+.ringApron{background:linear-gradient(#5b6b80 0,#334155 18%,#1e293b 78%,#0f172a);border-top:.7cqh solid rgba(255,255,255,.55);box-shadow:inset 0 1cqh 1cqh rgba(255,255,255,.28),inset 0 -1.4cqh 1.6cqh rgba(0,0,0,.65);letter-spacing:.18cqw}
+.apronSide{background:linear-gradient(105deg,#64748b,#334155 55%,#162033);box-shadow:inset 0 1cqh 1cqh rgba(255,255,255,.3),inset 0 -1.3cqh 1.5cqh rgba(0,0,0,.6)}
+.ringRopes{filter:drop-shadow(0 .55cqh .45cqh rgba(15,23,42,.42))}
+
+/* ===== Variasi serangan: jab, hook, uppercut, tendangan ===== */
+.fighter.punching.atk-hook svg .punchArm{animation:hookPunch .38s ease-out}
+@keyframes hookPunch{0%{transform:rotate(0) translate(0,0) scale(1)}30%{transform:rotate(-42deg) translate(-9px,-8px) scale(.96)}55%{transform:rotate(16deg) translate(16px,-7px) scale(1.42)}100%{transform:rotate(0) translate(0,0) scale(1)}}
+.fighter.punching.atk-hook svg .torsoGroup{animation:torsoHook .38s ease-out}
+@keyframes torsoHook{0%,100%{transform:rotate(0) translateX(0)}32%{transform:rotate(-11deg) translateX(-5px)}56%{transform:rotate(14deg) translateX(8px)}}
+.fighter.punching.atk-uppercut svg .punchArm{animation:uppercutPunch .42s ease-out}
+@keyframes uppercutPunch{0%{transform:rotate(0) translate(0,0) scale(1)}30%{transform:rotate(38deg) translate(-6px,13px) scale(.94)}56%{transform:rotate(-30deg) translate(15px,-19px) scale(1.5)}100%{transform:rotate(0) translate(0,0) scale(1)}}
+.fighter.punching.atk-uppercut svg .torsoGroup{animation:torsoUppercut .42s ease-out}
+@keyframes torsoUppercut{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(6px) rotate(-6deg)}56%{transform:translateY(-5px) rotate(9deg)}}
+.fighter.punching.atk-kick svg .frontLeg{animation:kickLeg .42s ease-out}
+@keyframes kickLeg{0%{transform:rotate(0)}30%{transform:rotate(20deg) translateY(2px)}55%{transform:rotate(-58deg) translate(7px,-5px)}100%{transform:rotate(0)}}
+.fighter.punching.atk-kick svg .torsoGroup{animation:torsoKick .42s ease-out}
+@keyframes torsoKick{0%,100%{transform:rotate(0) translateX(0)}32%{transform:rotate(6deg) translateX(-3px)}56%{transform:rotate(-13deg) translateX(-7px)}}
+.fighter.punching.atk-kick svg .punchArm{animation:guardPull .42s ease-out}
+.fighter.launched svg{animation:launchedUp .45s ease-out}
+@keyframes launchedUp{0%{transform:translateY(0) rotate(0)}38%{transform:translateY(-17px) rotate(-9deg)}100%{transform:translateY(0) rotate(0)}}
+
+
+/* Badge status konektor TikTok LIVE di kiri atas arena */
+.connectorBadge{position:absolute;left:1.6%;top:17.4%;z-index:18;width:25cqw;padding:.9cqh 1.7cqw;border-radius:3.2cqw;background:rgba(15,23,42,.78);border:.45cqw solid rgba(148,163,184,.9);color:white;font-size:2.75cqw;font-weight:900;line-height:1.3;text-shadow:0 .3cqh .45cqh #000;backdrop-filter:blur(3px)}
+.connectorBadge.live{border-color:#22c55e}
+.connectorBadge.simulate{border-color:#f59e0b}
+.connectorBadge small{display:block;font-size:2.35cqw;font-weight:800;color:#e2e8f0}
+.connectorPanel{border:2px solid #22c55e;border-radius:14px;padding:12px;margin:12px 0;background:#f0fdf4}
+.connectorPanel h3{margin:0 0 6px}
+
+
+/* Pertandingan continue tanpa ronde */
+.energyGuide{grid-template-columns:repeat(6,1fr)}
+.energyGuide div{font-size:2.2cqw}
+.timerLabel{letter-spacing:.12cqw}
+
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="stadium"></div><div class="crowd"></div>
+  <div class="spot left"></div><div class="spot right"></div>
+  <div class="lightRig"><i></i><i></i><i></i><i></i><i></i></div><div class="ringShadow"></div><div class="lightBar"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <section class="uiTop">
+    <h1>ARENA BOXING LIVE</h1>
+    <p>Penonton yang hadir langsung masuk ring dan bertarung!</p>
+    <div class="stats">
+      <div><b id="statViewers">0</b>PENONTON</div>
+      <div><b id="statAlive">0</b>DI RING</div>
+      <div><b id="statKO">0</b>TOTAL KO</div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <button type="button" onclick="resetGame()" aria-label="Reset game">⌂</button>
+    <button type="button" id="soundBtn" onclick="toggleSound()" aria-label="Suara hidup atau mati">🔊</button>
+  </div>
+
+  <section class="ring" aria-label="Ring boxing">
+    <div class="ropeLine back r1"></div><div class="ropeLine back r2"></div><div class="ropeLine back r3"></div>
+    <div class="ringFloor"></div>
+    <div class="centerLogo"><div class="gloveMark">🥊</div><div>ARENA<br>BOXING LIVE</div></div>
+    <div class="apronSide apronLeft">BOXING LIVE</div>
+    <div class="apronSide apronRight">BOXING LIVE</div>
+    <svg class="ringRopes backRopes" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke-width="7" stroke-linecap="round">
+        <path d="M180 42 L820 42" stroke="#dc2626"/><path d="M165 82 L835 82" stroke="#f8fafc"/><path d="M150 122 L850 122" stroke="#2563eb"/>
+        <path d="M180 42 L28 392" stroke="#dc2626"/><path d="M165 82 L18 420" stroke="#f8fafc"/><path d="M150 122 L8 448" stroke="#2563eb"/>
+        <path d="M820 42 L972 392" stroke="#dc2626"/><path d="M835 82 L982 420" stroke="#f8fafc"/><path d="M850 122 L992 448" stroke="#2563eb"/>
+      </g>
+      <g stroke="rgba(30,41,59,.85)" stroke-width="9" stroke-linecap="round">
+        <path d="M340 42 L330 122"/><path d="M500 42 L500 122"/><path d="M660 42 L670 122"/>
+        <path d="M118 190 L96 268"/><path d="M882 190 L904 268"/>
+      </g>
+      <g><rect x="150" y="24" width="58" height="118" rx="16" fill="#2563eb" stroke="#172554" stroke-width="5"/>
+      <rect x="792" y="24" width="58" height="118" rx="16" fill="#dc2626" stroke="#450a0a" stroke-width="5"/>
+      <rect x="162" y="40" width="34" height="14" rx="7" fill="rgba(255,255,255,.75)"/>
+      <rect x="804" y="40" width="34" height="14" rx="7" fill="rgba(255,255,255,.75)"/></g>
+    </svg>
+    <div class="post blue"></div><div class="post red"></div>
+    <div class="ropeLine r1"></div><div class="ropeLine r2"></div><div class="ropeLine r3"></div>
+    <div class="ringApron">🥊 PENONTON HADIR = MASUK RING 🥊</div>
+    <svg class="ringRopes frontRopes" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke-width="8" stroke-linecap="round">
+        <path d="M28 392 L972 392" stroke="#dc2626"/><path d="M18 420 L982 420" stroke="#f8fafc"/><path d="M8 448 L992 448" stroke="#2563eb"/>
+      </g>
+      <g stroke="rgba(30,41,59,.9)" stroke-width="10" stroke-linecap="round">
+        <path d="M250 392 L246 448"/><path d="M500 392 L500 448"/><path d="M750 392 L754 448"/>
+      </g>
+      <g fill="#334155"><rect x="10" y="352" width="34" height="164" rx="12"/><rect x="956" y="352" width="34" height="164" rx="12"/></g>
+      <g fill="#64748b"><rect x="17" y="352" width="8" height="164" rx="4"/><rect x="963" y="352" width="8" height="164" rx="4"/></g>
+      <g><rect x="-6" y="344" width="66" height="126" rx="18" fill="#2563eb" stroke="#172554" stroke-width="6"/>
+      <rect x="940" y="344" width="66" height="126" rx="18" fill="#dc2626" stroke="#450a0a" stroke-width="6"/>
+      <rect x="8" y="362" width="38" height="16" rx="8" fill="rgba(255,255,255,.8)"/>
+      <rect x="954" y="362" width="38" height="16" rx="8" fill="rgba(255,255,255,.8)"/></g>
+    </svg>
+  </section>
+
+  <div class="connectorBadge" id="connectorBadge">⚪ Konektor belum tersambung<small>Panel Host untuk menyambungkan TikTok LIVE</small></div>
+  <aside class="winnersPanel" aria-label="Daftar pemain yang pernah menang">
+    <h3>🏆 TOP KO</h3>
+    <ol id="winnersList"><li class="none">Belum ada KO</li></ol>
+  </aside>
+  <div class="emptyHint" id="emptyHint">Ring masih kosong<span>Penonton yang hadir di LIVE otomatis masuk ring, tanpa perlu komentar</span></div>
+  <div class="fighters" id="fighters"></div>
+  <div class="confetti" id="confetti"></div>
+  <div class="champion" id="champion"><div class="box" id="championText"></div></div>
+
+  <div class="status" id="status">Menunggu penonton hadir masuk ring…</div>
+  <section class="energyGuide" aria-label="Cara memberi energy">
+    <div><b>+10</b>1 koin gift</div>
+    <div><b>+10</b>100 like</div>
+    <div><b>+1</b>1x share LIVE</div>
+    <div><b>+50</b>Follow</div>
+    <div><b>+50</b>Gabung Love Oranye</div>
+    <div><b>KO?</b>Gift 1 koin = hidup lagi</div>
+  </section>
+  <div class="log" id="log">Energy lebih besar lebih mudah mengalahkan energy lebih kecil. Makin banyak energy, karakter makin besar, pukulan makin sakit, dan max HP makin tinggi. Gift 1 koin = 10, 100 like = 10, share = 1, follow = 50, Love Oranye = 50.</div>
+  <section class="leader">
+    <div><h3>Top Energy</h3><ol id="topEnergy"><li>Belum ada</li></ol></div>
+    <div><h3>Top KO</h3><ol id="topKO"><li>Belum ada</li></ol></div>
+  </section>
+
+  <div class="safeGuide" aria-hidden="true">
+    <div class="safeTop">SAFE ZONE ATAS: profil + penonton TikTok</div>
+    <div class="safeRight">TOMBOL KANAN</div>
+    <div class="safeBottom">SAFE ZONE BAWAH: komentar + gift TikTok</div>
+  </div>
+</main>
+
+<div class="hostWrap">
+  <section class="host" id="hostPanel">
+    <h2>Panel Host / Simulator Arena Boxing</h2>
+    <div class="connectorPanel">
+      <h3>🔌 Konektor TikTok LIVE</h3>
+      <p class="small" id="connectorStatus">Belum tersambung. Jalankan server konektor, lalu buka game dari alamat server itu (otomatis tersambung), atau isi alamat WebSocket server di bawah. Konektor hanya memakai username TikTok publik, tanpa kata sandi/OTP/cookie/stream key.</p>
+      <div class="row"><input id="connectorUrl" placeholder="Alamat server, contoh: ws://192.168.1.10:8787/ws" autocomplete="off"></div>
+      <div class="row">
+        <button class="btnGreen" id="connectorBtn" onclick="toggleConnector()">Sambungkan Konektor</button>
+      </div>
+    </div>
+    <p>Simulasikan penonton hadir: isi username lalu tekan Penonton Hadir. Ia langsung masuk ring dan bertarung otomatis, tanpa komentar. Energy tetap sama seperti sebelumnya.</p>
+    <div class="row"><input id="username" placeholder="Username penonton, contoh: budi123" autocomplete="off"></div>
+    <div class="row">
+      <button class="btnRed" onclick="hostJoin()">🥊 Penonton Hadir / Masuk Ring</button>
+      <button class="btnBlue" onclick="demo()">Demo 12 Penonton Hadir</button>
+    </div>
+    <div class="row">
+      <input id="coins" type="number" min="1" value="1" aria-label="Jumlah koin gift">
+      <button class="btnGold" onclick="hostGift()">Kirim Gift</button>
+    </div>
+    <div class="row">
+      <button onclick="quickGift(1)">1 koin<br><span class="small">10 energy</span></button>
+      <button onclick="quickGift(5)">5 koin<br><span class="small">50 energy</span></button>
+      <button onclick="quickGift(10)">10 koin<br><span class="small">100 energy</span></button>
+      <button onclick="quickGift(50)">50 koin<br><span class="small">500 energy</span></button>
+      <button onclick="quickGift(100)">100 koin<br><span class="small">1.000 energy</span></button>
+    </div>
+    <div class="row">
+      <button onclick="hostLike(1)">Like +1</button>
+      <button onclick="hostLike(10)">Like +10</button>
+      <button onclick="hostLike(100)">Like +100<br><span class="small">+10 energy</span></button>
+      <button onclick="hostShare()">Share LIVE<br><span class="small">+1 energy</span></button>
+    </div>
+    <div class="row">
+      <button class="btnGreen" onclick="hostFollow()">Follow<br><span class="small">+50 energy, 1x/nyawa</span></button>
+      <button class="btnGold" onclick="hostOrange()">Gabung Love Oranye<br><span class="small">+50 energy, 1x/nyawa</span></button>
+    </div>
+    <div class="row">
+      <button class="btnGreen" id="pauseBtn" onclick="togglePause()">Jeda Pertandingan</button>
+      <button onclick="resetGame()">Reset Semua</button>
+    </div>
+    <div class="row">
+      <select id="maxRing" onchange="setMaxRing()" aria-label="Maksimal petinju terlihat di ring"><option value="12">Ring 12 petinju (hemat)</option><option value="16">Ring 16 petinju</option><option value="24" selected>Ring 24 petinju</option></select>
+      <button onclick="toggleSafe()">Safe Zone TikTok</button>
+      <button onclick="toggleHost()">Sembunyikan Panel</button>
+      <button onclick="layarPenuh()">⛶ Layar Penuh</button>
+    </div>
+    <p class="small">Aturan energy tetap: gift 1 koin = 10 energy, 100 like = 10 energy, 1x share LIVE = 1 energy, follow = 50 energy, gabung Love Oranye = 50 energy. Pertandingan berjalan terus tanpa ronde dan tanpa berhenti: penonton yang hadir langsung masuk ring walaupun pertandingan sedang berjalan (antre hanya bila ring penuh, lalu masuk begitu ada yang KO). Pemain yang KO/HP habis hilang dari ring dan bisa reset/hidup lagi dengan gift minimal 1 koin dari akunnya sendiri: HP penuh lagi dan energy mulai lagi dari gift itu (1 koin = 10 energy), energy raksasa sebelumnya tidak dibawa. Follow dan Love Oranye hanya 1x per username per nyawa. Energy lebih besar mengalahkan energy lebih kecil: karakter membesar mengikuti energy, pukulan makin sakit, knockback makin jauh, max HP naik, dan HP pulih. ⭐ mulai 100 energy, 🔥 + aura mulai 500, 👑 mulai 1.000. Maksimal 24 petinju terlihat bertarung bersamaan agar HP host tetap ringan; penonton berikutnya antre dan masuk saat ada slot kosong.</p>
+  </section>
+</div>
+<button class="floating" onclick="toggleHost()">Panel Host</button>
+
+<script>
+const COIN_TO_ENERGY=10;
+const LIKES_PER_BATCH=100, LIKE_BATCH_ENERGY=10;
+const SHARE_ENERGY=1, FOLLOW_ENERGY=50, ORANGE_HEART_ENERGY=50;
+let MAX_IN_RING=24;
+let fightTimer=null,paused=false,soundOn=true,audioCtx=null,lastPunchSound=0,lastJoinBeep=0,slowMoUntil=0,fightTick=0;
+const fighters=new Map(); // key -> fighter
+const queue=[];
+let totalKO=0;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('id-ID');
+const cleanName=n=>String(n||'').trim().replace(/^@/,'').slice(0,32);
+const keyName=n=>cleanName(n).toLowerCase();
+const escHTML=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const COLORS=['#1687ff','#ff3348','#22c55e','#f59e0b','#a855f7','#06b6d4','#ec4899','#84cc16'];
+const SKINS=['#f4b183','#c68642','#8d5524','#ffdbac'];
+const HAIRS=['#222222','#5b3418','#e07b2a','#111827'];
+
+function log(msg){$('log').innerHTML=msg}
+function beep(freq=660,dur=.09,type='sine',vol=.045){
+  if(!soundOn)return;
+  try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.stop(audioCtx.currentTime+dur)}catch(e){}
+}
+
+function punchSound(damage,crit){
+  if(!soundOn)return;
+  const now=performance.now();
+  if(now-lastPunchSound<65&&!crit)return;
+  lastPunchSound=now;
+  try{
+    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const t=audioCtx.currentTime;
+    const vol=Math.min(.22,.055+damage*.0028+(crit?.07:0));
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(crit?175:145,t);
+    osc.frequency.exponentialRampToValueAtTime(48,t+.14);
+    gain.gain.setValueAtTime(vol,t);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.16);
+    osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.17);
+    const len=Math.floor(audioCtx.sampleRate*.055);
+    const buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
+    const noise=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),ng=audioCtx.createGain();
+    noise.buffer=buffer;filter.type='bandpass';filter.frequency.value=crit?950:720;filter.Q.value=.8;
+    ng.gain.setValueAtTime(vol*.75,t);ng.gain.exponentialRampToValueAtTime(.0001,t+.06);
+    noise.connect(filter);filter.connect(ng);ng.connect(audioCtx.destination);noise.start(t);
+  }catch(e){}
+}
+function koSlowMo(target){
+  slowMoUntil=Date.now()+850;
+  const stage=document.querySelector('.stage');
+  if(stage){stage.classList.add('slowmo');setTimeout(()=>stage.classList.remove('slowmo'),850)}
+  const fx=document.createElement('div');fx.className='slowmoFx';fx.textContent='💥 KO!';
+  fx.style.left=Math.max(24,Math.min(76,target.x))+'%';
+  $('app').appendChild(fx);setTimeout(()=>fx.remove(),880);
+  punchSound(60,true);
+  setTimeout(()=>beep(880,.35,'triangle',.055),180);
+}
+function boxerSVG(f){
+  const c=f.color;
+  // Kekar mengikuti energy pemain ini: 0 = stickman kurus, 100 mulai berisi,
+  // 500 kekar, 1.000 = otot penuh. Ukuran keseluruhan juga membesar dari energyScale.
+  const m=Math.min(1,Math.sqrt(Math.max(0,f.energy))/32);
+  const legW=(6.5+m*9.5).toFixed(1), armW=(5.5+m*8.5).toFixed(1);
+  const sh=15+m*17;              // setengah lebar bahu/dada
+  const waist=10+m*8;             // setengah lebar pinggang
+  const shortHalf=19+m*9;
+  const gloveR=(13+m*5).toFixed(1), backGloveR=(12+m*4).toFixed(1);
+  const headR=(20+m*3).toFixed(1), neckW=(7+m*7).toFixed(1);
+  const pecOp=(.18+m*.55).toFixed(2), absOp=m>.22?(.25+m*.5).toFixed(2):0;
+  const brow=m>.35?'M43 29 L57 35 M77 29 L63 35':'M45 30 L57 33 M75 30 L63 33';
+  return `<svg viewBox="0 0 120 160" aria-hidden="true">
+    <ellipse cx="60" cy="149" rx="${26+m*10}" ry="6" fill="rgba(15,23,42,.28)"/>
+    <g class="backLeg"><path d="M54 102 L37 140" stroke="#111827" stroke-width="${legW}" stroke-linecap="round"/><ellipse cx="31" cy="144" rx="14" ry="6.5" fill="#1f2937"/></g>
+    <g class="frontLeg"><path d="M67 102 L89 138" stroke="#111827" stroke-width="${legW}" stroke-linecap="round"/><ellipse cx="95" cy="142" rx="14" ry="6.5" fill="#1f2937"/></g>
+    <g class="torsoGroup">
+      <g class="backArm"><path d="M${60-sh+4} 56 L30 76" stroke="#111827" stroke-width="${armW}" stroke-linecap="round"/><circle cx="25" cy="79" r="${backGloveR}" fill="${c}"/><circle cx="20" cy="73" r="5" fill="rgba(255,255,255,.55)"/></g>
+      <path d="M${60-sh} 50 Q60 ${40-m*4} ${60+sh} 50 L${60+waist} 88 L${60-waist} 88Z" fill="#111827"/>
+      <ellipse cx="${60-sh/2}" cy="63" rx="${sh/2.6}" ry="${5+m*3}" fill="rgba(255,255,255,${(0.05+m*0.10).toFixed(2)})"/>
+      <ellipse cx="${60+sh/2}" cy="63" rx="${sh/2.6}" ry="${5+m*3}" fill="rgba(255,255,255,${(0.05+m*0.10).toFixed(2)})"/>
+      <rect x="${53-m*3}" y="72" width="${14+m*6}" height="13" rx="5" fill="rgba(255,255,255,${absOp})"/>
+      <rect x="${60-neckW/2}" y="38" width="${neckW}" height="15" rx="4" fill="#111827"/>
+      <g class="headGroup">
+        <circle cx="60" cy="30" r="${headR}" fill="#111827"/>
+        <circle cx="52" cy="33" r="3.1" fill="#fff"/><circle cx="69" cy="33" r="3.1" fill="#fff"/>
+        <path d="${brow}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M51 45 Q60 ${41-m*2} 70 45" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="punchArm"><path d="M${60+sh-4} 56 L97 69" stroke="#111827" stroke-width="${armW}" stroke-linecap="round"/><circle cx="103" cy="71" r="${gloveR}" fill="${c}"/><circle cx="97" cy="64" r="5.5" fill="rgba(255,255,255,.55)"/></g>
+    </g>
+    <path d="M${60-shortHalf} 84 L${60+shortHalf} 84 L${60+shortHalf+3} 113 L65 113 L60 99 L54 113 L${60-shortHalf-3} 113Z" fill="${c}"/>
+    <path d="M${60-shortHalf} 84 L${60+shortHalf} 84 L${60+shortHalf+1} 91 L${60-shortHalf-1} 91Z" fill="rgba(0,0,0,.38)"/>
+  </svg>`;
+}
+function createFighterEl(f){
+  const el=document.createElement('div');
+  el.className='fighter';
+  el.dataset.name=f.name;
+  el.innerHTML=`<div class="nameTag">@${escHTML(f.name)}</div><div class="tierMark"></div><div class="hpWrap"><div class="hp"></div></div>${boxerSVG(f)}`;
+  $('fighters').appendChild(el);
+  f.el=el;
+  f.muscleTier=Math.round(Math.min(1,Math.sqrt(Math.max(0,f.energy))/32)*10);
+  positionFighter(f);
+}
+function energyScale(f){return 1+Math.min(1.3,Math.sqrt(Math.max(0,f.energy))/23)}
+function energyPower(f){return Math.sqrt(Math.max(0,f.energy)+25)}
+function positionFighter(f){
+  if(!f.el)return;
+  const muscleTier=Math.round(Math.min(1,Math.sqrt(Math.max(0,f.energy))/32)*10);
+  if(f.muscleTier!==muscleTier){
+    f.muscleTier=muscleTier;
+    const oldSvg=f.el.querySelector('svg');
+    if(oldSvg)oldSvg.outerHTML=boxerSVG(f);
+  }
+  const depth=.92*energyScale(f); // posisi depan/belakang tidak mengubah ukuran; hanya energy pemain ini yang memperbesar karakternya
+  f.el.style.left=f.x+'%';f.el.style.top=f.y+'%';
+  f.el.style.transform=`scale(${depth})`;
+  f.el.style.zIndex=String(10+Math.round(f.y));
+  f.el.classList.toggle('flip',f.face<0);
+  f.el.classList.toggle('ko',!f.alive);
+  f.el.classList.toggle('low',f.alive&&f.hp<=(f.maxHp||100)*.3);
+  f.el.classList.toggle('energyAura',f.energy>=500);
+  const tier=f.el.querySelector('.tierMark');if(tier)tier.textContent=f.energy>=1000?'👑':f.energy>=500?'🔥':f.energy>=100?'⭐':'';
+  const hp=f.el.querySelector('.hp');if(hp)hp.style.width=Math.max(0,Math.min(100,f.hp/(f.maxHp||100)*100))+'%';
+  const tag=f.el.querySelector('.nameTag');
+  if(tag)tag.innerHTML=`@${escHTML(f.name)}${f.energy>0?` ⚡${fmt(f.energy)}`:''}${f.ko>0?` • KO ${f.ko}`:''}`;
+}
+function aliveFighters(){return [...fighters.values()].filter(f=>f.inRing&&f.alive)}
+function inRingCount(){return [...fighters.values()].filter(f=>f.inRing).length}
+function addViewer(username){
+  const name=cleanName(username);if(!name)return null;
+  const key=keyName(name);
+  let f=fighters.get(key);
+  if(f){
+    if(!f.alive){
+      log(`<b>@${escHTML(f.name)}</b> sedang KO. Kirim gift minimal <b>1 koin</b> dari akun itu untuk reset/hidup lagi dan langsung masuk ring. Pertandingan terus berjalan tanpa ronde.`);
+    }else if(!f.inRing&&inRingCount()<MAX_IN_RING){
+      enterRing(f);
+      log(`🥊 <b>@${escHTML(f.name)}</b> masuk ring dan langsung bertarung!`);
+    }else if(!f.inRing){
+      log(`<b>@${escHTML(f.name)}</b> sedang antre karena ring penuh. Ia otomatis masuk begitu ada yang KO, yang menunggu paling lama masuk duluan.`);
+    }else{
+      log(`<b>@${escHTML(f.name)}</b> sudah ada di arena boxing. Dukung dengan gift, like, share, follow, atau Love Oranye supaya pukulannya makin kuat!`);
+    }
+    render();return f;
+  }
+  const idx=fighters.size;
+  f={key,name,color:COLORS[idx%COLORS.length],skin:SKINS[idx%SKINS.length],hair:HAIRS[idx%HAIRS.length],
+     x:rand(16,84),y:rand(49,68),face:Math.random()<.5?-1:1,hp:100,maxHp:100,alive:true,inRing:false,
+     energy:0,coins:0,likes:0,likeRemainder:0,shares:0,followed:false,orangeHeart:false,ko:0,wins:0,cooldown:rand(0,8),waitRounds:0,el:null};
+  fighters.set(key,f);
+  if(inRingCount()<MAX_IN_RING)enterRing(f);else{f.waitRounds=1;queue.push(key)}
+  log(f.inRing
+    ? `🥊 <b>@${escHTML(name)}</b> hadir dan langsung masuk ring! Ia bertarung otomatis. Beri energy agar pukulannya makin kuat!`
+    : `🥊 <b>@${escHTML(name)}</b> hadir dan antre masuk ring. Ia otomatis masuk saat ada slot kosong.`);
+  if(Date.now()-lastJoinBeep>280){lastJoinBeep=Date.now();beep(740,.09,'triangle',.045)}
+  startFightLoop();render();return f;
+}
+function enterRing(f){
+  f.inRing=true;f.alive=true;f.waitRounds=0;f.hp=Math.max(f.hp,60);
+  if(!f.el)createFighterEl(f);else f.el.style.display='';
+  positionFighter(f);
+}
+
+function reviveFighter(f,energy,sourceLabel){
+  // Reset nyawa: HP penuh, energy mulai lagi dari gift penghidupnya.
+  // Energy raksasa sebelum KO tidak dibawa, supaya tidak ada pemain abadi.
+  f.energy=Math.max(10,energy||10);
+  f.maxHp=100+Math.min(180,Math.sqrt(f.energy)*4.2);
+  f.hp=f.maxHp;f.alive=true;f.orangeHeart=false;f.cooldown=rand(2,6);
+  f.x=rand(16,84);f.y=rand(49,68);
+  const qi=queue.indexOf(f.key);if(qi>=0)queue.splice(qi,1);
+  if(inRingCount()<MAX_IN_RING){
+    enterRing(f);
+    log(`🔥 <b>@${escHTML(f.name)}</b> reset dan hidup lagi berkat ${sourceLabel}! HP penuh, energy mulai lagi ⚡${fmt(f.energy)}, langsung masuk ring dan bertarung. Pertandingan terus berjalan tanpa ronde.`);
+  }else{
+    f.inRing=false;queue.unshift(f.key);
+    if(f.el)f.el.style.display='none';
+    log(`🔥 <b>@${escHTML(f.name)}</b> sudah reset/hidup lagi berkat ${sourceLabel}, tetapi ring penuh. Ia antre paling depan dan masuk begitu ada yang KO.`);
+  }
+  beep(784,.14,'triangle',.055);setTimeout(()=>beep(1175,.16,'triangle',.045),110);
+  positionFighter(f);startFightLoop();render();return true;
+}
+function ensureFighter(username){return addViewer(username)}
+function grantEnergy(username,energy,sourceLabel){
+  const f=ensureFighter(username);if(!f||energy<=0)return false;
+  if(!f.alive){
+    log(`<b>@${escHTML(f.name)}</b> sedang KO. Kirim gift minimal <b>1 koin</b> dari akun itu untuk reset/hidup lagi; energy lama tidak dibawa.`);
+    render();return true;
+  }
+  f.energy+=energy;
+  f.maxHp=100+Math.min(180,Math.sqrt(f.energy)*4.2);
+  const heal=Math.min(42,Math.max(1,energy*.07));
+  if(f.alive)f.hp=Math.min(f.maxHp,f.hp+heal);
+  if(f.inRing&&f.alive)showEnergyFx(f,`+${fmt(energy)} ⚡`);
+  if(f.alive&&!f.inRing)log(`<b>@${escHTML(f.name)}</b> masih antre masuk ring. Energy +${fmt(energy)} dari ${sourceLabel} tersimpan; saat masuk ring badannya langsung membesar dan kekar sesuai total energy-nya.`);
+  else if(f.alive)log(`<b>@${escHTML(f.name)}</b> dapat <b>+${fmt(energy)} ENERGY</b> dari ${sourceLabel}. Badannya membesar, pukulan makin sakit, max HP naik, dan HP pulih ${fmt(heal)}.`);
+  else log(`<b>@${escHTML(f.name)}</b> sedang KO. Like/share/follow tidak menghidupkan lagi; kirim gift minimal <b>1 koin</b> dari akun itu untuk reset HP penuh dan langsung masuk ring.`);
+  beep(880,.09,'sine',.05);setTimeout(()=>beep(1175,.1,'sine',.04),80);
+  positionFighter(f);render();return true;
+}
+function addGift(username,coins){
+  coins=Math.max(0,Math.floor(Number(coins)||0));if(!cleanName(username)||coins<=0)return false;
+  const existing=fighters.get(keyName(username));
+  if(existing&&!existing.alive){
+    existing.coins+=coins;
+    return reviveFighter(existing,coins*COIN_TO_ENERGY,`gift ${fmt(coins)} koin`);
+  }
+  const f=ensureFighter(username);f.coins+=coins;
+  return grantEnergy(username,coins*COIN_TO_ENERGY,`gift ${fmt(coins)} koin`);
+}
+function addLike(username,count=1){
+  count=Math.max(0,Math.floor(Number(count)||0));if(!cleanName(username)||count<=0)return false;
+  const f=ensureFighter(username);f.likes+=count;
+  const combined=f.likeRemainder+count,batches=Math.floor(combined/LIKES_PER_BATCH);
+  f.likeRemainder=combined%LIKES_PER_BATCH;
+  if(batches>0)return grantEnergy(username,batches*LIKE_BATCH_ENERGY,`${fmt(batches*LIKES_PER_BATCH)} like`);
+  log(`Like untuk <b>@${escHTML(f.name)}</b> tercatat. Progres <b>${fmt(f.likeRemainder)}/${LIKES_PER_BATCH} like</b> menuju +${LIKE_BATCH_ENERGY} energy.`);
+  render();return true;
+}
+function addShare(username,count=1){
+  count=Math.max(0,Math.floor(Number(count)||0));if(!cleanName(username)||count<=0)return false;
+  const f=ensureFighter(username);f.shares+=count;
+  return grantEnergy(username,count*SHARE_ENERGY,`membagikan LIVE ${fmt(count)}x`);
+}
+function addFollow(username){
+  if(!cleanName(username))return false;const f=ensureFighter(username);
+  if(f.followed){log(`Follow dari <b>@${escHTML(f.name)}</b> sudah dihitung untuk nyawa ini, tidak dapat +${FOLLOW_ENERGY} energy lagi.`);render();return true}
+  f.followed=true;return grantEnergy(username,FOLLOW_ENERGY,'follow');
+}
+function addOrangeHeart(username){
+  if(!cleanName(username))return false;
+  const existing=fighters.get(keyName(username));
+  if(existing&&!existing.alive)return reviveFighter(existing,ORANGE_HEART_ENERGY,'Love Oranye / Heart Me');
+  const f=ensureFighter(username);
+  if(f.orangeHeart){log(`Gabung Love Oranye dari <b>@${escHTML(f.name)}</b> sudah dihitung untuk nyawa ini, tidak dapat +${ORANGE_HEART_ENERGY} energy lagi.`);render();return true}
+  f.orangeHeart=true;return grantEnergy(username,ORANGE_HEART_ENERGY,'gabung Love Oranye');
+}
+function showFx(x,y,text,cls='hitFx'){
+  const el=document.createElement('div');el.className=cls;el.textContent=text;el.style.left=x+'%';el.style.top=y+'%';
+  $('app').appendChild(el);setTimeout(()=>el.remove(),1200);
+}
+function showEnergyFx(f,text){showFx(f.x,Math.max(38,f.y-13),text,'energyFx')}
+
+function spawnPunchFx(attacker,target,damage,crit,attackType='jab'){
+  const app=$('app');
+  const ix=target.x+(attacker.x>=target.x?2.2:-2.2), iy=Math.max(39,target.y-7);
+  const wordsByType={jab:['DUK!','POW!','JAB!'],hook:['HOOK!','BAM!','BUG!'],uppercut:['UPPERCUT!','JEDER!','DUAR!'],kick:['TENDANG!','DUAR!','BUG!']};
+  const words=crit?['CRITICAL!','JEDER!']:(wordsByType[attackType]||wordsByType.jab);
+  const impact=document.createElement('div');
+  impact.className='impactFx'+(crit?' crit':'');
+  impact.textContent=words[Math.floor(Math.random()*words.length)];
+  impact.style.left=ix+'%';impact.style.top=iy+'%';
+  impact.style.fontSize=(crit?6.4:Math.min(5.6,3.6+damage*.045))+'cqw';
+  impact.style.setProperty('--rot',rand(-14,14)+'deg');
+  app.appendChild(impact);setTimeout(()=>impact.remove(),580);
+  const shock=document.createElement('div');shock.className='shockFx';
+  shock.style.left=ix+'%';shock.style.top=iy+'%';app.appendChild(shock);
+  setTimeout(()=>shock.remove(),520);
+  const crowded=aliveFighters().length>14;
+  const count=crit?(crowded?8:12):(crowded?4:7);
+  for(let i=0;i<count;i++){
+    const pt=document.createElement('div');
+    const star=i%3===0;
+    pt.className='particleFx'+(star?' star':'');
+    if(star)pt.textContent='✦';
+    const ang=(Math.PI*2*i/count)+rand(-.35,.35), dist=rand(7,crit?16:12);
+    pt.style.left=ix+'%';pt.style.top=iy+'%';
+    pt.style.setProperty('--dx',(Math.cos(ang)*dist)+'cqw');
+    pt.style.setProperty('--dy',(Math.sin(ang)*dist*.62-3)+'cqh');
+    app.appendChild(pt);setTimeout(()=>pt.remove(),580);
+  }
+  if(target.el){target.el.classList.add('hitFlash');setTimeout(()=>target.el&&target.el.classList.remove('hitFlash'),130)}
+  if(crit||damage>=34){
+    const stage=document.querySelector('.stage');
+    if(stage){stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');
+      setTimeout(()=>stage.classList.remove('shake'),300)}
+  }
+}
+function punch(attacker,target){
+  if(!attacker.alive||!target.alive||paused)return;
+  attacker.face=target.x>=attacker.x?1:-1;
+  const muscle=Math.min(1,Math.sqrt(Math.max(0,attacker.energy))/32);
+  const roll=Math.random();
+  const upperChance=.13+muscle*.37;
+  const attackType=roll<upperChance?'uppercut':roll<upperChance+.18?'kick':roll<upperChance+.45?'hook':'jab';
+  attacker.lastAttack=attackType;
+  attacker.el.classList.remove('punching','atk-jab','atk-hook','atk-uppercut','atk-kick');
+  void attacker.el.offsetWidth;
+  attacker.el.classList.add('punching','atk-'+attackType);
+  clearTimeout(attacker.atkTimeout);
+  attacker.atkTimeout=setTimeout(()=>attacker.el&&attacker.el.classList.remove('punching','atk-jab','atk-hook','atk-uppercut','atk-kick'),460);
+  const atkPower=energyPower(attacker),defPower=energyPower(target);
+  const ratio=Math.max(.38,Math.min(2.6,atkPower/defPower));
+  const powerBonus=Math.min(30,Math.sqrt(attacker.energy)*.72);
+  const crit=Math.random()<(.08+Math.min(.18,attacker.energy/6000)+(attackType==='uppercut'?.07:attackType==='kick'?.04:0));
+  const typeMult={jab:1,hook:1.16,uppercut:1.38,kick:1.27}[attackType]||1;
+  const damage=Math.max(1,Math.round((rand(4,8)+powerBonus)*ratio*typeMult*(crit?1.8:1)));
+  target.hp-=damage;target.face=attacker.x>=target.x?1:-1;
+  const knock=Math.max(.4,Math.min(7,(atkPower-defPower)*.22+damage*.06));
+  target.x=Math.max(9,Math.min(91,target.x+(target.x>=attacker.x?knock:-knock)));
+  target.y=Math.max(48,Math.min(69,target.y+rand(-.7,.7)));
+  target.el.classList.remove('hit');void target.el.offsetWidth;target.el.classList.add('hit');
+  showFx(target.x,Math.max(38,target.y-12),crit?`CRIT -${damage}`:`-${damage}`);
+  spawnPunchFx(attacker,target,damage,crit,attackType);
+  if((attackType==='uppercut'||attackType==='kick')&&target.el){
+    target.el.classList.remove('launched');void target.el.offsetWidth;target.el.classList.add('launched');
+    setTimeout(()=>target.el&&target.el.classList.remove('launched'),470);
+  }
+  punchSound(damage,crit);
+  if(target.hp<=0){
+    target.hp=0;target.alive=false;target.inRing=false;attacker.ko++;totalKO++;
+    if(target.el)target.el.style.display='none';
+    log(`💥 <b>KO!</b> <b>@${escHTML(attacker.name)}</b> menjatuhkan <b>@${escHTML(target.name)}</b>. @${escHTML(target.name)} hilang dari ring; kirim gift minimal <b>1 koin</b> dari akun itu untuk reset/hidup lagi. Pertandingan terus berjalan.`);
+    showFx(target.x,Math.max(36,target.y-16),'KO!','hitFx');
+    koSlowMo(target);
+    setTimeout(promoteQueue,250);
+  }
+  positionFighter(attacker);positionFighter(target);render();
+}
+function promoteQueue(){
+  while(queue.length&&inRingCount()<MAX_IN_RING){
+    const key=queue.shift(),f=fighters.get(key);
+    if(f&&!f.inRing){enterRing(f);log(`🥊 <b>@${escHTML(f.name)}</b> masuk ring dari antrean dan langsung bertarung!`)}
+  }
+  render();
+}
+function fightStep(){
+  if(paused)return;
+  fightTick++;
+  if(Date.now()<slowMoUntil&&fightTick%4!==0)return;
+  const alive=aliveFighters();
+  if(alive.length<2){render();return}
+  for(const f of alive){
+    let target=null,best=1e9;
+    for(const o of alive){if(o===f)continue;const d=Math.hypot(o.x-f.x,(o.y-f.y)*1.7);if(d<best){best=d;target=o}}
+    if(!target)continue;
+    const dx=target.x-f.x,dy=target.y-f.y;
+    f.face=dx>=0?1:-1;
+    if(best>8.5){
+      const dashing=best>26;
+      if(f.el)f.el.classList.toggle('dashing',dashing);
+      const base=(1.25+Math.min(.55,Math.sqrt(f.energy)*.012))/Math.sqrt(energyScale(f));
+      const dashBoost=dashing?Math.min(3.6,(best-18)*.095):0;
+      const speed=(base+dashBoost)*rand(.9,1.12);
+      const step=Math.min(best-7,speed);
+      f.x+=(dx/best)*step;
+      f.y+=(dy/best)*step*.72;
+      f.x=Math.max(10,Math.min(90,f.x));f.y=Math.max(48,Math.min(69,f.y));
+    }else{
+      if(f.el)f.el.classList.remove('dashing');
+      f.cooldown--;
+      if(f.cooldown<=0){punch(f,target);f.cooldown=Math.round(rand(4,9)-Math.min(3,Math.sqrt(f.energy)*.06)+energyScale(f)*.6);if(f.cooldown<2)f.cooldown=2}
+    }
+    positionFighter(f);
+  }
+}
+function startFightLoop(){if(!fightTimer)fightTimer=setInterval(fightStep,150)}
+function topList(field){
+  const arr=[...fighters.values()].filter(f=>f[field]>0).sort((a,b)=>b[field]-a[field]||b.energy-a.energy).slice(0,5);
+  return arr.length?arr.map(f=>`<li>@${escHTML(f.name)} <span>${fmt(f[field])}</span></li>`).join(''):'<li>Belum ada</li>';
+}
+function render(){
+  const all=[...fighters.values()],alive=aliveFighters();
+  $('statViewers').textContent=fmt(all.length);
+  $('statAlive').textContent=fmt(alive.length);
+  $('statKO').textContent=fmt(totalKO);
+  $('emptyHint').style.display=all.length?'none':'block';
+  $('topEnergy').innerHTML=topList('energy');
+  $('topKO').innerHTML=topList('ko');
+  const winners=[...fighters.values()].filter(f=>f.ko>0).sort((a,b)=>b.ko-a.ko||b.energy-a.energy).slice(0,5);
+  $('winnersList').innerHTML=winners.length
+    ? winners.map(f=>`<li>@${escHTML(f.name)} <span>${fmt(f.ko)}x KO</span></li>`).join('')
+    : '<li class="none">Belum ada KO</li>';
+  if(paused)$('status').textContent='Pertandingan dijeda host. Tekan Lanjut Pertandingan untuk jalan lagi.';
+  else if(!all.length)$('status').textContent='Menunggu penonton hadir masuk ring… Pertandingan berjalan terus tanpa ronde.';
+  else if(alive.length===1)$('status').textContent=`👑 @${alive[0].name} juara bertahan sendirian di ring. Penonton baru yang hadir langsung masuk menantang, yang KO bisa reset dengan gift 1 koin!`;
+  else if(alive.length>1){
+    const leader=[...alive].sort((a,b)=>(b.ko*100+b.hp+b.energy*.05)-(a.ko*100+a.hp+a.energy*.05))[0];
+    $('status').textContent=`${alive.length} petinju bertarung terus! Unggul @${leader.name} • ${fmt(leader.ko)} KO • HP ${fmt(leader.hp)} • ⚡${fmt(leader.energy)}`;
+  }
+}
+function togglePause(){
+  paused=!paused;
+  const btn=$('pauseBtn');if(btn)btn.textContent=paused?'Lanjut Pertandingan':'Jeda Pertandingan';
+  log(paused?'Pertandingan dijeda host. Penonton yang hadir tetap tercatat dan masuk antre/ring saat dilanjutkan.':'Pertandingan dilanjutkan dan berjalan terus tanpa ronde. Penonton yang hadir langsung masuk ring!');
+  render();
+}
+function resetGame(){
+  paused=false;totalKO=0;fighters.clear();queue.length=0;
+  const btn=$('pauseBtn');if(btn)btn.textContent='Jeda Pertandingan';
+  $('fighters').innerHTML='';$('champion').classList.remove('show');$('confetti').innerHTML='';
+  log('Arena direset dan ring kosong. Pertandingan berjalan terus tanpa ronde: penonton yang hadir di LIVE langsung masuk ring walaupun pertandingan sedang berjalan. Energy: gift 1 koin = 10, 100 like = 10, share = 1, follow = 50, Love Oranye = 50. Pemain KO bisa reset/hidup lagi dengan gift minimal 1 koin.');
+  render();
+}
+function getState(){
+  return [...fighters.values()].map(f=>({name:f.name,alive:f.alive,inRing:f.inRing,hp:Math.round(f.hp),maxHp:Math.round(f.maxHp),energy:f.energy,ko:f.ko}));
+}
+function hostName(){const name=cleanName($('username').value)||('penonton'+Math.floor(Math.random()*900+100));$('username').value=name;return name}
+function hostJoin(){addViewer(hostName())}
+function hostGift(){addGift(hostName(),$('coins').value)}
+function quickGift(coins){$('coins').value=coins;hostGift()}
+function hostLike(count){addLike(hostName(),count)}
+function hostShare(){addShare(hostName(),1)}
+function hostFollow(){addFollow(hostName())}
+function hostOrange(){addOrangeHeart(hostName())}
+function demo(){
+  const names=['budi','sari','andi','rina','dedi','maya','fajar','putri','agus','nina','rizki','dewi'];
+  names.forEach((name,i)=>setTimeout(()=>addViewer(name),i*420));
+  setTimeout(()=>{addGift('budi',10);addLike('sari',100);addShare('andi',3);addFollow('rina');addOrangeHeart('maya');addGift('putri',100);addGift('budi',10)},names.length*420+500);
+  log('Demo: 12 penonton hadir satu-satu dan langsung masuk ring bertarung. Setelah itu beberapa penonton menerima energy dari gift, like, share, follow, dan Love Oranye.');
+}
+function toggleHost(){document.body.classList.toggle('hideHost')}
+function layarPenuh(){const el=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(el.requestFullscreen){el.requestFullscreen().catch(()=>{})}}
+// Mode LIVE: buka alamat game dengan ?live=1 agar panel host langsung tersembunyi,
+// yang tampil hanya arena 9:16 untuk dibagikan layarnya ke TikTok LIVE.
+if(new URLSearchParams(location.search).get('live')==='1'){document.body.classList.add('hideHost')}
+function toggleSafe(){$('app').classList.toggle('showSafe')}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊':'🔇';if(soundOn)beep(880,.08,'triangle',.04)}
+// API konektor TikTok LIVE tahap berikutnya:
+// addViewer(username) saat event penonton hadir/join LIVE -> langsung masuk ring, tanpa komentar.
+// addGift/addLike/addShare/addFollow/addOrangeHeart untuk energy dengan aturan yang sama.
+
+// ---------- Konektor TikTok LIVE (WebSocket dari server connector/server.js) ----------
+let connectorSocket=null,connectorWanted=false,connectorRetry=null,connectorRetryMs=2000;
+function defaultConnectorUrl(){
+  const q=new URLSearchParams(location.search).get('connector');
+  if(q)return q;
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    return (location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';
+  }
+  return '';
+}
+function setConnectorBadge(state,title,sub){
+  const badge=$('connectorBadge');if(!badge)return;
+  badge.className='connectorBadge'+(state==='live'?' live':state==='simulate'?' simulate':'');
+  badge.innerHTML=`${escHTML(title)}<small>${escHTML(sub||'')}</small>`;
+  const st=$('connectorStatus');if(st)st.textContent=title+(sub?' — '+sub:'');
+  const btn=$('connectorBtn');if(btn)btn.textContent=connectorWanted?'Putuskan Konektor':'Sambungkan Konektor';
+}
+function handleConnectorMessage(msg){
+  if(!msg||typeof msg!=='object')return;
+  switch(msg.type){
+    case 'status':{
+      const icon=msg.state==='live'?'🟢':msg.state==='simulate'?'🟡':msg.state==='error'?'🔴':'🟠';
+      setConnectorBadge(msg.state,`${icon} ${msg.state==='live'?'LIVE @'+msg.username:msg.state==='simulate'?'Mode simulasi konektor':'Menunggu LIVE @'+msg.username}`,msg.message||'');
+      break;
+    }
+    case 'roomUser':
+      if(Number.isFinite(msg.viewerCount)){
+        const badge=$('connectorBadge');
+        if(badge&&badge.classList.contains('live')){
+          const small=badge.querySelector('small');
+          if(small)small.textContent=`Penonton TikTok sekarang: ${fmt(msg.viewerCount)} • hadir = masuk ring`;
+        }
+      }
+      break;
+    case 'viewer': addViewer(msg.username); break;
+    case 'gift': addGift(msg.username,msg.coins); break;
+    case 'like': addLike(msg.username,msg.count); break;
+    case 'share': addShare(msg.username,msg.count||1); break;
+    case 'follow': addFollow(msg.username); break;
+    case 'orangeHeart': addOrangeHeart(msg.username); break;
+  }
+}
+function connectConnector(){
+  const input=$('connectorUrl');
+  const url=(input&&input.value.trim())||defaultConnectorUrl();
+  if(!url){
+    setConnectorBadge('error','🔴 Alamat server konektor kosong','Jalankan server konektor lalu buka game dari alamat server itu, atau isi ws://IP:8787/ws di Panel Host.');
+    return;
+  }
+  if(input&&!input.value.trim())input.value=url;
+  connectorWanted=true;
+  clearTimeout(connectorRetry);
+  if(connectorSocket){try{connectorSocket.close()}catch(e){}}
+  setConnectorBadge('waiting','🟠 Menyambung ke konektor…',url);
+  let ws;
+  try{ws=new WebSocket(url)}catch(e){
+    setConnectorBadge('error','🔴 Alamat konektor tidak valid',url);
+    connectorWanted=false;return;
+  }
+  connectorSocket=ws;
+  ws.onopen=()=>{connectorRetryMs=2000;setConnectorBadge('waiting','🟠 Konektor tersambung','Menunggu status TikTok LIVE dari server…')};
+  ws.onmessage=(ev)=>{
+    try{handleConnectorMessage(JSON.parse(ev.data))}catch(e){console.warn('Pesan konektor tidak valid',e)}
+  };
+  ws.onclose=()=>{
+    if(connectorSocket===ws)connectorSocket=null;
+    if(connectorWanted){
+      setConnectorBadge('error','🔴 Konektor terputus',`Mencoba lagi otomatis dalam ${Math.round(connectorRetryMs/1000)} detik. Pastikan server konektor tetap berjalan.`);
+      connectorRetry=setTimeout(connectConnector,connectorRetryMs);
+      connectorRetryMs=Math.min(30000,connectorRetryMs*2);
+    }else{
+      setConnectorBadge('off','⚪ Konektor diputus','Tekan Sambungkan Konektor di Panel Host untuk menyambung lagi.');
+    }
+  };
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+}
+function toggleConnector(){
+  if(connectorWanted){
+    connectorWanted=false;clearTimeout(connectorRetry);
+    if(connectorSocket){try{connectorSocket.close()}catch(e){}connectorSocket=null}
+    setConnectorBadge('off','⚪ Konektor diputus','Tekan Sambungkan Konektor di Panel Host untuk menyambung lagi.');
+  }else connectConnector();
+}
+window.ArenaBoxing={addViewer,addGift,addLike,addShare,addFollow,addOrangeHeart,connectConnector,toggleConnector,handleConnectorMessage,getState,COIN_TO_ENERGY,LIKES_PER_BATCH,LIKE_BATCH_ENERGY,SHARE_ENERGY,FOLLOW_ENERGY,ORANGE_HEART_ENERGY};
+render();
+if(typeof location!=='undefined'&&(location.protocol==='http:'||location.protocol==='https:'))connectConnector();
+</script>
+</body>
+</html>
