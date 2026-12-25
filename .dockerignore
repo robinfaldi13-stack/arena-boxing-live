@@ -1,0 +1,4 @@
+connector/node_modules
+*.zip
+*.md
+.gitignore

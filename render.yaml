@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: arena-boxing-live
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: TIKTOK_USERNAME
+        value: maujadiwibu
+      - key: EULER_API_KEY
+        sync: false

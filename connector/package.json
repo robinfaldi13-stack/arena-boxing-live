@@ -1,0 +1,19 @@
+{
+  "name": "arena-boxing-live-connector",
+  "version": "1.0.0",
+  "description": "Konektor TikTok LIVE untuk Arena Boxing LIVE (hanya username, tanpa kata sandi/cookie)",
+  "main": "server.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "node server.js",
+    "simulate": "SIMULATE=1 node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "https-proxy-agent": "7.0.6",
+    "tiktok-live-connector": "2.6.0",
+    "ws": "8.18.3"
+  }
+}
